@@ -1,0 +1,709 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.2 on win32)" generated="2026-03-14T11:16:53.638667" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\game7\tests">
+<suite id="s1-s1" name="01 Connection" source="C:\game7\tests\01_connection.robot">
+<test id="s1-s1-t1" name="Jugador se conecta y recibe evento waiting" line="7">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:54.423453" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:53.883288" elapsed="0.540299"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:54.424324" level="INFO">📩 Evento 'waiting' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>waiting</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:54.424092" elapsed="0.000278"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador1</arg>
+<arg>waiting</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:16:54.424581" elapsed="0.000106"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:16:54.426821" level="INFO">❌ Jugador 'jugador1' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:54.424960" elapsed="0.001922"/>
+</kw>
+<doc>Al conectarse solo un jugador debe recibir 'waiting'</doc>
+<status status="PASS" start="2026-03-14T11:16:53.882537" elapsed="0.544491"/>
+</test>
+<test id="s1-s1-t2" name="Dos jugadores se conectan y reciben gameStart" line="14">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:54.974514" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:54.427590" elapsed="0.547005"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:55.507664" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:54.975005" elapsed="0.532809"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:55.508419" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:55.508247" elapsed="0.000219"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:55.508876" level="INFO">📩 Evento 'gameStart' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:55.508777" elapsed="0.000130"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:16:55.509283" elapsed="0.000081"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:16:55.509794" elapsed="0.000083"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:16:55.513741" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:55.510374" elapsed="0.003476"/>
+</kw>
+<doc>Al conectarse dos jugadores ambos deben recibir 'gameStart'</doc>
+<status status="PASS" start="2026-03-14T11:16:54.427310" elapsed="1.086898"/>
+</test>
+<test id="s1-s1-t3" name="Jugador desconectado notifica al rival" line="24">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:56.049903" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:55.515669" elapsed="0.534448"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:56.593993" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:56.050875" elapsed="0.543328"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:56.595325" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:56.595088" elapsed="0.000299"/>
+</kw>
+<kw name="Disconnect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:56.597179" level="INFO">❌ Jugador 'jugador1' desconectado</msg>
+<arg>jugador1</arg>
+<doc>Desconecta un jugador del servidor</doc>
+<status status="PASS" start="2026-03-14T11:16:56.595739" elapsed="0.001531"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:56.798627" level="INFO">📩 Evento 'opponentDisconnected' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>opponentDisconnected</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:56.597678" elapsed="0.201172"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador2</arg>
+<arg>opponentDisconnected</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:16:56.799757" elapsed="0.000311"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:16:56.802501" level="INFO">❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:56.800881" elapsed="0.001727"/>
+</kw>
+<doc>Si un jugador se va, el otro recibe 'opponentDisconnected'</doc>
+<status status="PASS" start="2026-03-14T11:16:55.515139" elapsed="1.287780"/>
+</test>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:56.803897" elapsed="0.000209"/>
+</kw>
+<status status="PASS" start="2026-03-14T11:16:53.680531" elapsed="3.123620"/>
+</suite>
+<suite id="s1-s2" name="02 Matchmaking" source="C:\game7\tests\02_matchmaking.robot">
+<test id="s1-s2-t1" name="Un solo jugador no recibe gameStart" line="7">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:57.345077" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:56.808193" elapsed="0.537086"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:57.346241" level="INFO">📩 Evento 'waiting' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>waiting</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:57.346020" elapsed="0.000279"/>
+</kw>
+<kw name="Event Should Not Exist" owner="socket_library">
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Verifica que el jugador NO recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:16:57.346701" elapsed="0.000262"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:16:57.349130" level="INFO">❌ Jugador 'jugador1' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:57.347510" elapsed="0.001683"/>
+</kw>
+<doc>Con un solo jugador conectado no debe iniciar la partida</doc>
+<status status="PASS" start="2026-03-14T11:16:56.807814" elapsed="0.541706"/>
+</test>
+<test id="s1-s2-t2" name="El segundo jugador dispara el inicio de partida" line="14">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:57.890029" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:57.351095" elapsed="0.539033"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:58.416136" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:57.890627" elapsed="0.525676"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:58.417539" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<arg>timeout=5</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:58.417024" elapsed="0.000586"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:58.418519" level="INFO">📩 Evento 'gameStart' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<arg>timeout=5</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:58.418167" elapsed="0.000421"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:16:58.418973" elapsed="0.000165"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:16:58.419706" elapsed="0.000168"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:16:58.423736" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:58.420632" elapsed="0.003184"/>
+</kw>
+<doc>Al conectar el segundo jugador ambos reciben gameStart</doc>
+<status status="PASS" start="2026-03-14T11:16:57.350489" elapsed="1.073595"/>
+</test>
+<test id="s1-s2-t3" name="GameStart contiene datos del juego" line="24">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:58.938208" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:58.425362" elapsed="0.513012"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:16:59.481016" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:58.939043" elapsed="0.542102"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:16:59.481853" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<msg time="2026-03-14T11:16:59.482010" level="INFO">${state} = {'roomId': 'room_1773508618979', 'yourWord': ['_', '_', '_', '_', '_', '_', '_', '_', '_'], 'yourAttempts': 0, 'yourUsedLetters': [], 'opponentWord': ['_', '_', '_', '_', '_', '_', '_', '_'], 'opponen...</msg>
+<var>${state}</var>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:16:59.481686" elapsed="0.000359"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-03-14T11:16:59.482900" level="INFO">Length is 9.</msg>
+<arg>${state}[playerName]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-03-14T11:16:59.482431" elapsed="0.000499"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-03-14T11:16:59.483530" level="INFO">Length is 9.</msg>
+<arg>${state}[yourWord]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-03-14T11:16:59.483317" elapsed="0.000240"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:16:59.486160" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:59.483957" elapsed="0.002274"/>
+</kw>
+<doc>El evento gameStart debe incluir playerName y yourWord</doc>
+<status status="PASS" start="2026-03-14T11:16:58.424910" elapsed="1.061570"/>
+</test>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:16:59.487298" elapsed="0.000095"/>
+</kw>
+<status status="PASS" start="2026-03-14T11:16:56.805544" elapsed="2.681870"/>
+</suite>
+<suite id="s1-s3" name="03 Gameplay" source="C:\game7\tests\03_gameplay.robot">
+<test id="s1-s3-t1" name="Enviar una letra genera gameUpdate" line="7">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:00.023340" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:16:59.491880" elapsed="0.531548"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:00.531216" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:00.023857" elapsed="0.507523"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:00.532711" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:00.532153" elapsed="0.000646"/>
+</kw>
+<kw name="Send Letter" owner="socket_library">
+<msg time="2026-03-14T11:17:00.834349" level="INFO">🔤 'jugador1' envió la letra 'A'</msg>
+<arg>jugador1</arg>
+<arg>A</arg>
+<doc>El jugador envía una letra al servidor</doc>
+<status status="PASS" start="2026-03-14T11:17:00.533319" elapsed="0.301266"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:00.835677" level="INFO">📩 Evento 'gameUpdate' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameUpdate</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:00.835287" elapsed="0.000467"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador1</arg>
+<arg>gameUpdate</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:17:00.836050" elapsed="0.000129"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:17:00.838632" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:00.836601" elapsed="0.002095"/>
+</kw>
+<doc>Al enviar una letra el jugador debe recibir gameUpdate</doc>
+<status status="PASS" start="2026-03-14T11:16:59.491327" elapsed="1.347540"/>
+</test>
+<test id="s1-s3-t2" name="Letra incorrecta suma un intento fallido" line="17">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:01.379995" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:00.842240" elapsed="0.537923"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:01.905011" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:01.380961" elapsed="0.524290"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:01.905983" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:01.905848" elapsed="0.000208"/>
+</kw>
+<kw name="Send Letter" owner="socket_library">
+<msg time="2026-03-14T11:17:02.206857" level="INFO">🔤 'jugador1' envió la letra 'X'</msg>
+<arg>jugador1</arg>
+<arg>X</arg>
+<doc>El jugador envía una letra al servidor</doc>
+<status status="PASS" start="2026-03-14T11:17:01.906363" elapsed="0.300570"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:02.207546" level="INFO">📩 Evento 'gameUpdate' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameUpdate</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:02.207392" elapsed="0.000190"/>
+</kw>
+<kw name="Game State Should Have Attempts" owner="socket_library">
+<arg>jugador1</arg>
+<arg>1</arg>
+<doc>Verifica el número de intentos fallidos</doc>
+<status status="PASS" start="2026-03-14T11:17:02.207860" elapsed="0.000102"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:17:02.212592" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:02.208180" elapsed="0.004491"/>
+</kw>
+<doc>Una letra que no está en la palabra suma 1 intento</doc>
+<status status="PASS" start="2026-03-14T11:17:00.841755" elapsed="1.371072"/>
+</test>
+<test id="s1-s3-t3" name="No se puede repetir una letra" line="27">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:02.735326" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:02.213427" elapsed="0.522050"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:03.262807" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:02.736164" elapsed="0.526817"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:03.264031" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:03.263667" elapsed="0.000481"/>
+</kw>
+<kw name="Send Letter" owner="socket_library">
+<msg time="2026-03-14T11:17:03.565306" level="INFO">🔤 'jugador1' envió la letra 'A'</msg>
+<arg>jugador1</arg>
+<arg>A</arg>
+<doc>El jugador envía una letra al servidor</doc>
+<status status="PASS" start="2026-03-14T11:17:03.264706" elapsed="0.300805"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:03.567227" level="INFO">📩 Evento 'gameUpdate' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameUpdate</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:03.566925" elapsed="0.000394"/>
+</kw>
+<kw name="Clear Event" owner="socket_library">
+<arg>jugador1</arg>
+<arg>gameUpdate</arg>
+<doc>Limpia un evento específico para esperar el siguiente</doc>
+<status status="PASS" start="2026-03-14T11:17:03.567871" elapsed="0.000245"/>
+</kw>
+<kw name="Send Letter" owner="socket_library">
+<msg time="2026-03-14T11:17:03.870058" level="INFO">🔤 'jugador1' envió la letra 'A'</msg>
+<arg>jugador1</arg>
+<arg>A</arg>
+<doc>El jugador envía una letra al servidor</doc>
+<status status="PASS" start="2026-03-14T11:17:03.568903" elapsed="0.301406"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-14T11:17:04.871840" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-14T11:17:03.870931" elapsed="1.001098"/>
+</kw>
+<kw name="Event Should Not Exist" owner="socket_library">
+<arg>jugador1</arg>
+<arg>gameUpdate</arg>
+<doc>Verifica que el jugador NO recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:17:04.873472" elapsed="0.000262"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:17:04.878024" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:04.874687" elapsed="0.003409"/>
+</kw>
+<doc>Enviar la misma letra dos veces no cambia el estado</doc>
+<status status="PASS" start="2026-03-14T11:17:02.213101" elapsed="2.665329"/>
+</test>
+<test id="s1-s3-t4" name="Rival también recibe gameUpdate cuando el jugador envía letra" line="40">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:05.412308" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:04.881583" elapsed="0.530891"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:05.939134" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:05.413232" elapsed="0.525998"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:05.939940" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:05.939743" elapsed="0.000248"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:05.940437" level="INFO">📩 Evento 'gameStart' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:05.940313" elapsed="0.000169"/>
+</kw>
+<kw name="Send Letter" owner="socket_library">
+<msg time="2026-03-14T11:17:06.241503" level="INFO">🔤 'jugador1' envió la letra 'A'</msg>
+<arg>jugador1</arg>
+<arg>A</arg>
+<doc>El jugador envía una letra al servidor</doc>
+<status status="PASS" start="2026-03-14T11:17:05.940656" elapsed="0.301048"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:06.242401" level="INFO">📩 Evento 'gameUpdate' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameUpdate</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:06.242225" elapsed="0.000222"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador2</arg>
+<arg>gameUpdate</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:17:06.242740" elapsed="0.000082"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:17:06.245305" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:06.243049" elapsed="0.002318"/>
+</kw>
+<doc>El oponente debe ver el progreso del otro jugador</doc>
+<status status="PASS" start="2026-03-14T11:17:04.878812" elapsed="1.366682"/>
+</test>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:06.245899" elapsed="0.000088"/>
+</kw>
+<status status="PASS" start="2026-03-14T11:16:59.488521" elapsed="6.757493"/>
+</suite>
+<suite id="s1-s4" name="04 Gameover" source="C:\game7\tests\04_gameover.robot">
+<test id="s1-s4-t1" name="Agotar intentos genera gameOver" line="7">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:06.783850" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:06.252112" elapsed="0.531833"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:07.311691" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:06.784552" elapsed="0.527314"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:07.312939" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:07.312662" elapsed="0.000354"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:07.314062" level="INFO">📩 Evento 'gameStart' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:07.313653" elapsed="0.000526"/>
+</kw>
+<kw name="Exhaust Attempts" owner="socket_library">
+<msg time="2026-03-14T11:17:12.922585" level="INFO">🔤 'jugador1' envió la letra 'B'
+🔤 'jugador1' envió la letra 'C'
+🔤 'jugador1' envió la letra 'D'
+🔤 'jugador1' envió la letra 'F'
+🔤 'jugador1' envió la letra 'G'
+🔤 'jugador1' envió la letra 'H'
+🔤 'jugador1' envió la letra 'J'</msg>
+<arg>jugador1</arg>
+<doc>Envía letras hasta acumular 6 intentos fallidos</doc>
+<status status="PASS" start="2026-03-14T11:17:07.314747" elapsed="5.608071"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:12.924048" level="INFO">📩 Evento 'gameOver' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameOver</arg>
+<arg>timeout=15</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:12.923358" elapsed="0.000817"/>
+</kw>
+<kw name="Game Should Be Over" owner="socket_library">
+<arg>jugador1</arg>
+<doc>Verifica que la partida terminó</doc>
+<status status="PASS" start="2026-03-14T11:17:12.925151" elapsed="0.000240"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:17:12.931463" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:12.926814" elapsed="0.004757"/>
+</kw>
+<doc>Al usar 6 intentos fallidos debe llegar el evento gameOver</doc>
+<status status="PASS" start="2026-03-14T11:17:06.251794" elapsed="6.680060"/>
+</test>
+<test id="s1-s4-t2" name="GameOver incluye la palabra real" line="18">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:13.463622" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:12.933134" elapsed="0.530594"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:13.986084" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:13.464280" elapsed="0.521923"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:13.986795" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:13.986656" elapsed="0.000166"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:13.987251" level="INFO">📩 Evento 'gameStart' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:13.987164" elapsed="0.000118"/>
+</kw>
+<kw name="Exhaust Attempts" owner="socket_library">
+<msg time="2026-03-14T11:17:19.592983" level="INFO">🔤 'jugador1' envió la letra 'B'
+🔤 'jugador1' envió la letra 'C'
+🔤 'jugador1' envió la letra 'D'
+🔤 'jugador1' envió la letra 'F'
+🔤 'jugador1' envió la letra 'G'
+🔤 'jugador1' envió la letra 'H'
+🔤 'jugador1' envió la letra 'J'</msg>
+<arg>jugador1</arg>
+<doc>Envía letras hasta acumular 6 intentos fallidos</doc>
+<status status="PASS" start="2026-03-14T11:17:13.987568" elapsed="5.605530"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:19.593680" level="INFO">📩 Evento 'gameOver' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameOver</arg>
+<arg>timeout=15</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:19.593457" elapsed="0.000249"/>
+</kw>
+<kw name="Actual Word Should Be Present" owner="socket_library">
+<msg time="2026-03-14T11:17:19.594096" level="INFO">📖 Palabra real recibida: PIRÁMIDE</msg>
+<arg>jugador1</arg>
+<doc>Verifica que se envió la palabra real al terminar</doc>
+<status status="PASS" start="2026-03-14T11:17:19.594014" elapsed="0.000106"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:17:19.596288" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:19.594544" elapsed="0.001802"/>
+</kw>
+<doc>El estado final debe incluir la palabra que había que adivinar</doc>
+<status status="PASS" start="2026-03-14T11:17:12.932579" elapsed="6.663866"/>
+</test>
+<test id="s1-s4-t3" name="Rival recibe gameOver cuando el otro jugador termina" line="29">
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:20.123354" level="INFO">✅ Jugador 'jugador1' conectado</msg>
+<arg>jugador1</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:19.597156" elapsed="0.526286"/>
+</kw>
+<kw name="Connect Player" owner="socket_library">
+<msg time="2026-03-14T11:17:20.642415" level="INFO">✅ Jugador 'jugador2' conectado</msg>
+<arg>jugador2</arg>
+<doc>Conecta un jugador al servidor WebSocket</doc>
+<status status="PASS" start="2026-03-14T11:17:20.123781" elapsed="0.518753"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:20.643429" level="INFO">📩 Evento 'gameStart' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:20.643076" elapsed="0.000579"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:20.644259" level="INFO">📩 Evento 'gameStart' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameStart</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:20.644124" elapsed="0.000177"/>
+</kw>
+<kw name="Exhaust Attempts" owner="socket_library">
+<msg time="2026-03-14T11:17:26.256080" level="INFO">🔤 'jugador1' envió la letra 'B'
+🔤 'jugador1' envió la letra 'C'
+🔤 'jugador1' envió la letra 'D'
+🔤 'jugador1' envió la letra 'F'
+🔤 'jugador1' envió la letra 'G'
+🔤 'jugador1' envió la letra 'H'
+🔤 'jugador1' envió la letra 'J'</msg>
+<arg>jugador1</arg>
+<doc>Envía letras hasta acumular 6 intentos fallidos</doc>
+<status status="PASS" start="2026-03-14T11:17:20.644725" elapsed="5.611460"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:26.256700" level="INFO">📩 Evento 'gameOver' recibido por 'jugador1'</msg>
+<arg>jugador1</arg>
+<arg>gameOver</arg>
+<arg>timeout=15</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:26.256505" elapsed="0.000341"/>
+</kw>
+<kw name="Wait For Event" owner="socket_library">
+<msg time="2026-03-14T11:17:26.257241" level="INFO">📩 Evento 'gameOver' recibido por 'jugador2'</msg>
+<arg>jugador2</arg>
+<arg>gameOver</arg>
+<arg>timeout=15</arg>
+<doc>Espera hasta que llegue un evento específico</doc>
+<status status="PASS" start="2026-03-14T11:17:26.257090" elapsed="0.000177"/>
+</kw>
+<kw name="Event Should Exist" owner="socket_library">
+<arg>jugador2</arg>
+<arg>gameOver</arg>
+<doc>Verifica que el jugador recibió un evento</doc>
+<status status="PASS" start="2026-03-14T11:17:26.257429" elapsed="0.000060"/>
+</kw>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<msg time="2026-03-14T11:17:26.259446" level="INFO">❌ Jugador 'jugador1' desconectado
+❌ Jugador 'jugador2' desconectado</msg>
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:26.257749" elapsed="0.001757"/>
+</kw>
+<doc>El otro jugador también debe saber que la partida terminó</doc>
+<status status="PASS" start="2026-03-14T11:17:19.596826" elapsed="6.662866"/>
+</test>
+<kw name="Disconnect All Players" owner="socket_library" type="TEARDOWN">
+<doc>Desconecta todos los jugadores</doc>
+<status status="PASS" start="2026-03-14T11:17:26.260075" elapsed="0.000092"/>
+</kw>
+<status status="PASS" start="2026-03-14T11:17:06.247141" elapsed="20.013053"/>
+</suite>
+<status status="PASS" start="2026-03-14T11:16:53.640063" elapsed="32.620569"/>
+</suite>
+<statistics>
+<total>
+<stat pass="13" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="13" fail="0" skip="0">Tests</stat>
+<stat name="01 Connection" id="s1-s1" pass="3" fail="0" skip="0">Tests.01 Connection</stat>
+<stat name="02 Matchmaking" id="s1-s2" pass="3" fail="0" skip="0">Tests.02 Matchmaking</stat>
+<stat name="03 Gameplay" id="s1-s3" pass="4" fail="0" skip="0">Tests.03 Gameplay</stat>
+<stat name="04 Gameover" id="s1-s4" pass="3" fail="0" skip="0">Tests.04 Gameover</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

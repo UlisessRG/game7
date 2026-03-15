@@ -1,0 +1,67 @@
+<div class="game-container">
+
+    @if (status === 'idle') {
+    <div class="screen screen--idle">
+        <h1 class="title"> Ahorcado Multijugador</h1>
+        <p class="subtitle">Compite contra otro jugador en tiempo real</p>
+        <button class="btn btn--primary" (click)="joinGame()">
+            Buscar partida
+        </button>
+    </div>
+    }
+
+    @if (status === 'waiting') {
+    <div class="screen screen--waiting">
+        <div class="spinner"></div>
+        <p class="status-msg">{{ statusMessage }}</p>
+    </div>
+    }
+
+    @if (status === 'playing' && gameState) {
+    <div class="screen screen--playing">
+
+        <header class="game-header">
+            <span class="player-badge player-badge--you">{{ playerName }}</span>
+            <span class="vs-label">VS</span>
+            <span class="player-badge player-badge--opponent">{{ opponentName }}</span>
+        </header>
+
+        <div class="boards">
+
+            <div class="board board--you">
+                <h2 class="board-title">Tu palabra</h2>
+                <app-hangman-board [attempts]="gameState.yourAttempts" />
+                <p class="word-display">{{ wordDisplay }}</p>
+                <app-keyboard [usedLetters]="gameState.yourUsedLetters" [correctLetters]="correctLetters"
+                    (letterSelected)="onLetterSelected($event)" />
+            </div>
+
+            <div class="board board--opponent">
+                <h2 class="board-title">Tu rival</h2>
+                <app-hangman-board [attempts]="gameState.opponentAttempts" />
+                <p class="word-display word-display--opponent">{{ opponentWordDisplay }}</p>
+                <p class="opponent-hint">
+                    {{ gameState.opponentAttempts }}/6 intentos fallidos
+                </p>
+            </div>
+
+        </div>
+    </div>
+    }
+
+    @if (status === 'finished') {
+    <div class="screen screen--finished">
+        <p class="result-message">{{ statusMessage }}</p>
+
+        <div class="final-word">
+            <span class="label">La palabra era:</span>
+            <span class="word">{{ gameState?.actualWord }}</span>
+        </div>
+
+        <button class="btn btn--primary" (click)="playAgain()">
+            Jugar de nuevo
+        </button>
+    </div>
+    }
+
+</div>

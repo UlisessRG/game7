@@ -1,0 +1,110 @@
+.game-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f8fafc;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+
+  &--idle {
+    .title { font-size: 2.2rem; margin: 0; }
+    .subtitle { color: #64748b; margin: 0; }
+  }
+
+  &--waiting {
+    gap: 16px;
+    .status-msg { color: #64748b; font-size: 1rem; }
+  }
+
+  &--playing { width: 100%; max-width: 900px; }
+
+  &--finished {
+    .result-message { font-size: 1.5rem; font-weight: 600; }
+    .final-word {
+      display: flex; gap: 10px; align-items: center;
+      .label { color: #64748b; }
+      .word { font-size: 1.4rem; font-weight: 700; letter-spacing: 4px; }
+    }
+  }
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.player-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  &--you       { background: #dbeafe; color: #1d4ed8; }
+  &--opponent  { background: #fce7f3; color: #be185d; }
+}
+
+.vs-label { font-weight: 700; color: #94a3b8; font-size: 1.1rem; }
+
+.boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+
+  @media (max-width: 640px) { grid-template-columns: 1fr; }
+}
+
+.board {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  .board-title { margin: 0; font-size: 1rem; color: #64748b; }
+}
+
+.word-display {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 8px;
+  margin: 0;
+  color: #1e293b;
+
+  &--opponent { color: #94a3b8; }
+}
+
+.opponent-hint { font-size: 13px; color: #94a3b8; margin: 0; }
+
+.btn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.1s, opacity 0.15s;
+  &:hover { opacity: 0.9; transform: translateY(-1px); }
+  &--primary { background: #3b82f6; color: #fff; }
+}
+
+.spinner {
+  width: 44px; height: 44px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
