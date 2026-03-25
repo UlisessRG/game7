@@ -130,7 +130,7 @@ export class GameService {
           this.onBotUpdate(roomId);
         }
       }
-    }, 2000);
+    }, 3000);
 
     this.botIntervals.set(roomId, interval);
   }
@@ -252,5 +252,9 @@ export class GameService {
 
   private getRandomWord(): string {
     return this.words[Math.floor(Math.random() * this.words.length)];
+  }
+
+  getRoomById(roomId: string): GameRoom | undefined {
+    return this.rooms.get(roomId);
   }
 }

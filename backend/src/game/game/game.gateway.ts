@@ -12,8 +12,9 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @WebSocketServer()
   server: Server;
 
-  constructor(private readonly gameService: GameService) {
+  private botCheckIntervals: Map<string, NodeJS.Timeout> = new Map();
 
+  constructor(private readonly gameService: GameService) {
     this.gameService.onBotUpdate = (roomId: string) => {
       this.emitStateToRoom(roomId);
     };
@@ -32,8 +33,12 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
         const room = this.gameService.getRoomByPlayerId(client.id);
         if (room) {
           clearInterval(checkBot);
+          this.botCheckIntervals.delete(client.id);
+
+          const botPlayer = room.players.find(p => p.isBot);
+          if (!botPlayer) return;
+
           const humanPlayer = room.players.find(p => !p.isBot)!;
-          const botPlayer = room.players.find(p => p.isBot)!;
           client.join(room.id);
           const state = this.gameService.buildGameState(room, humanPlayer.id);
           client.emit('gameStart', {
@@ -46,9 +51,17 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
         }
       }, 500);
 
+      this.botCheckIntervals.set(client.id, checkBot);
+
     } else if (result.status === 'playing' && result.room) {
       const room = result.room;
       const [player1, player2] = room.players;
+
+      const pendingInterval = this.botCheckIntervals.get(player1.id);
+      if (pendingInterval) {
+        clearInterval(pendingInterval);
+        this.botCheckIntervals.delete(player1.id);
+      }
 
       const waitingSocket = this.server.sockets.sockets.get(player1.id);
       waitingSocket?.join(room.id);
@@ -57,14 +70,14 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
       const stateP1 = this.gameService.buildGameState(room, player1.id);
       const stateP2 = this.gameService.buildGameState(room, player2.id);
 
-      waitingSocket?.emit('gameStart', {
+      this.server.to(player1.id).emit('gameStart', {
         ...stateP1,
         playerName: player1.name,
         opponentName: player2.name,
         wordLength: player1.word.length,
       });
 
-      client.emit('gameStart', {
+      this.server.to(player2.id).emit('gameStart', {
         ...stateP2,
         playerName: player2.name,
         opponentName: player1.name,
@@ -77,6 +90,14 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   handleDisconnect(client: Socket) {
     console.log(`Jugador desconectado: ${client.id}`);
+
+
+    const pendingInterval = this.botCheckIntervals.get(client.id);
+    if (pendingInterval) {
+      clearInterval(pendingInterval);
+      this.botCheckIntervals.delete(client.id);
+    }
+
     const room = this.gameService.removePlayer(client.id);
     if (room) {
       this.server.to(room.id).emit('opponentDisconnected', {
@@ -90,23 +111,23 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
     @MessageBody() data: { letter: string },
   ) {
+    console.log(`Letra recibida de ${client.id}: ${data.letter}`);
     this.gameService.guessLetter(client.id, data.letter);
     const room = this.gameService.getRoomByPlayerId(client.id);
+    console.log(`Sala encontrada: ${room?.id}`);
     if (room) this.emitStateToRoom(room.id);
   }
 
   private emitStateToRoom(roomId: string): void {
-    const room = [...(this.gameService as any).rooms.values()]
-      .find((r: any) => r.id === roomId);
+    const room = this.gameService.getRoomById(roomId);
     if (!room) return;
 
     for (const player of room.players) {
       if (player.isBot) continue;
-      const socket = this.server.sockets.sockets.get(player.id);
       const state = this.gameService.buildGameState(room, player.id);
-      socket?.emit('gameUpdate', state);
+      this.server.to(player.id).emit('gameUpdate', state);
       if (state.gameOver) {
-        socket?.emit('gameOver', state);
+        this.server.to(player.id).emit('gameOver', state);
       }
     }
   }
